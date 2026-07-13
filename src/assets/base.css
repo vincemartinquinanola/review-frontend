@@ -1,0 +1,219 @@
+@import "tailwindcss";
+
+/* ============================================
+   COLOR TOKENS
+   Single palette shared across every exercise (Books, Vehicles,
+   Rooms, Courses, Equipment, Products). These mirror the values
+   in tailwind.config.js so you can use them either as CSS variables
+   here, or as Tailwind utility classes (bg-primary, text-danger, etc).
+   ============================================ */
+@theme {
+  /* Brand */
+  --color-primary-light: #6366f1;
+  --color-primary: #4f46e5;
+  --color-primary-dark: #4338ca;
+
+  --color-secondary-light: #94a3b8;
+  --color-secondary: #64748b;
+  --color-secondary-dark: #475569;
+
+  --color-accent-light: #2dd4bf;
+  --color-accent: #0d9488;
+  --color-accent-dark: #0f766e;
+
+  /* Semantic / status */
+  --color-success: #16a34a;
+  --color-danger: #dc2626;
+  --color-warning: #d97706;
+
+  /* Surfaces & text */
+  --color-surface: #ffffff;
+  --color-background: #f8fafc;
+  --color-border: #e2e8f0;
+  --color-ink: #0f172a;
+  --color-ink-muted: #475569;
+  --color-ink-subtle: #94a3b8;
+
+  /* Radius / shadow, reused by .card and .table */
+  --radius-card: 0.75rem;
+  --shadow-card: 0 1px 2px rgba(15, 23, 42, 0.06), 0 1px 3px rgba(15, 23, 42, 0.08);
+}
+
+body {
+  background-color: var(--color-background);
+  color: var(--color-ink);
+  font-family:
+    system-ui,
+    -apple-system,
+    "Segoe UI",
+    Roboto,
+    sans-serif;
+}
+
+/* ============================================
+   TABLE
+   Use for list pages (Students, Books, Rentals, Orders, etc).
+   .table is the container, .row is one record, .cell is one field.
+   Works as a plain div-based "table" (grid layout) so it's flexible
+   for CRUD action buttons at the end of each row.
+   ============================================ */
+.table {
+  width: 100%;
+  background-color: var(--color-surface);
+  border: 1px solid var(--color-border);
+  border-radius: var(--radius-card);
+  overflow: hidden;
+  box-shadow: var(--shadow-card);
+}
+
+.table .row {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(0, 1fr));
+  align-items: center;
+  padding: 0.875rem 1.25rem;
+  border-bottom: 1px solid var(--color-border);
+  transition: background-color 0.15s ease;
+}
+
+.table .row:last-child {
+  border-bottom: none;
+}
+
+.table .row:not(.header):hover {
+  background-color: var(--color-background);
+}
+
+.table .row.header {
+  background-color: var(--color-background);
+  font-weight: 600;
+  font-size: 0.8125rem;
+  text-transform: uppercase;
+  letter-spacing: 0.03em;
+  color: var(--color-ink-muted);
+}
+
+.table .cell {
+  padding: 0 0.5rem;
+  font-size: 0.9375rem;
+  color: var(--color-ink);
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+/* ============================================
+   CARD
+   Use for grid-view selection UIs (Book grid, Vehicle grid,
+   Room grid, Course grid, Equipment grid, Product grid).
+   .card wraps the whole tile, .card img is the entity image,
+   .card .item is a label -> value pair (like a compact row).
+   ============================================ */
+.card {
+  display: flex;
+  flex-direction: column;
+  background-color: var(--color-surface);
+  border: 1px solid var(--color-border);
+  border-radius: var(--radius-card);
+  overflow: hidden;
+  box-shadow: var(--shadow-card);
+  transition:
+    border-color 0.15s ease,
+    box-shadow 0.15s ease,
+    transform 0.15s ease;
+  cursor: pointer;
+}
+
+.card:hover {
+  border-color: var(--color-primary-light);
+  box-shadow: 0 4px 12px rgba(79, 70, 229, 0.12);
+  transform: translateY(-1px);
+}
+
+.card.selected {
+  border-color: var(--color-primary);
+  box-shadow: 0 0 0 2px var(--color-primary-light);
+}
+
+.card.disabled {
+  opacity: 0.5;
+  cursor: not-allowed;
+  filter: grayscale(0.4);
+}
+
+.card.disabled:hover {
+  border-color: var(--color-border);
+  box-shadow: var(--shadow-card);
+  transform: none;
+}
+
+.card img {
+  width: 100%;
+  height: 160px;
+  object-fit: cover;
+  background-color: var(--color-background);
+  border-bottom: 1px solid var(--color-border);
+}
+
+.card .item {
+  display: flex;
+  justify-content: space-between;
+  align-items: baseline;
+  gap: 0.75rem;
+  padding: 0.375rem 1rem;
+  font-size: 0.875rem;
+}
+
+.card .item .label {
+  color: var(--color-ink-subtle);
+  font-weight: 500;
+}
+
+.card .item .value {
+  color: var(--color-ink);
+  font-weight: 600;
+  text-align: right;
+}
+
+.card .item:first-of-type {
+  padding-top: 0.875rem;
+}
+
+.card .item:last-of-type {
+  padding-bottom: 0.875rem;
+}
+
+/* ============================================
+   STATUS BADGES
+   Small helper for status enums (AVAILABLE, RENTED, INACTIVE, etc)
+   Pair with a semantic modifier class, e.g. <span class="badge badge-success">
+   ============================================ */
+.badge {
+  display: inline-flex;
+  align-items: center;
+  padding: 0.125rem 0.625rem;
+  border-radius: 9999px;
+  font-size: 0.75rem;
+  font-weight: 600;
+  text-transform: uppercase;
+  letter-spacing: 0.02em;
+}
+
+.badge-success {
+  background-color: rgba(22, 163, 74, 0.12);
+  color: var(--color-success);
+}
+
+.badge-danger {
+  background-color: rgba(220, 38, 38, 0.12);
+  color: var(--color-danger);
+}
+
+.badge-warning {
+  background-color: rgba(217, 119, 6, 0.12);
+  color: var(--color-warning);
+}
+
+.badge-neutral {
+  background-color: rgba(100, 116, 139, 0.12);
+  color: var(--color-secondary-dark);
+}
